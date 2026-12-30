@@ -27,4 +27,10 @@ This program will trace the base frequency line with a resolution more than FFT 
 Result is **ft_freqs**, saved as **fine_tuned_revealed_frequencies.csv**.  
 
 
-### More things tbd...
+### test_new_keys.m
+Same usage as __test_new.m__, but this one will have better result.  
+Run `ffmpeg -hide_banner -i './Filtered.mp4' -vf "showinfo" -f null - 2>&1 |  Select-String "type:I" |  ForEach-Object { if ($_ -match 'n:\s*(\d+)') { $matches[1] } } | Out-File -FilePath keyframes.txt` to extract the table of I frames' index, starting from 0.  
+tbd..  
+
+### det_others.m
+Use the **shifts** data and **fq_tune** tuned freq track, to find the exact pool of shifting values, with 256 entry.  
